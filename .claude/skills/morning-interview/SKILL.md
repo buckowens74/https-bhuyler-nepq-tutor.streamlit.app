@@ -37,11 +37,28 @@ description: Morning voice interview. Use ONLY when the user says the exact phra
   1. Give a sample customer case. Use no real names, no real units and no real numbers.
   2. Ask: "How would you say this to a Guard peer?"
 
+## Storage (Google Drive only)
+
+Save everything for this skill to Google Drive. Do not save logs or voice files in the repository or in the container. The container is deleted when the session ends.
+
+Use the Google Drive connector tools (`mcp__Google_Drive__*`). Load them with ToolSearch if they are not loaded.
+
+| Item | Drive location | Drive ID |
+|---|---|---|
+| Skill folder | `CLAUDE HQ/morning-interview` | `1Z6kKCigEYiSdTu3ki29yyQJnRCGPVKMy` |
+| Daily logs | `CLAUDE HQ/morning-interview/interview-logs` | `1r54dZgWeGOxCjdWt0F7GGV9en3slIlpC` |
+| Approved voice updates | `CLAUDE HQ/morning-interview/voice-updates` | `16tRIpt5L_dqxYkEf-AOI3VWWHSS3vuRV` |
+| Main voice file (read only) | `voice.md` | `1wCHWx3QQrvC1ZYBuvsihANNj74oE-SBk` |
+
+If an ID does not work, search Drive for the folder or file by its name.
+
+The connector cannot edit `voice.md`, because the connector did not create it. Do not try to edit it, copy it or replace it.
+
 ## Step 3: Record how the user talks
 
 Record how the user talks. Do not record what the user believes.
 
-Save a short log to `voice/interview-logs/YYYY-MM-DD.md`. Include only:
+Save a short log as a new file `YYYY-MM-DD.md` in the Drive folder `interview-logs`. Use `create_file` with `contentMimeType: text/markdown` and `disableConversionToGoogleType: true`. If a file for today already exists, create `YYYY-MM-DD-2.md`. Include only:
 
 - Exact phrases that the user uses often.
 - Abbreviations.
@@ -65,10 +82,11 @@ If a phrase contains one of these items, drop the phrase. Do not mask it and kee
 
 WARNING: Do not change any voice file by yourself.
 
-1. Read the current voice file at `voice/voice-profile.md`, if it exists.
-2. Show the proposed change as a short diff or a list of added lines.
-3. Ask: "Apply this voice update? (yes/no)"
-4. Apply the change only after the user says yes. If the user says no, or does not answer, change nothing.
+1. Read `voice.md` from Drive. Also read the files in the `voice-updates` folder.
+2. Show the proposed change as a short list of lines to add, change or remove in `voice.md`.
+3. Ask: "Save this voice update? (yes/no)"
+4. Only after the user says yes, create `voice-update-YYYY-MM-DD.md` in the Drive folder `voice-updates`. If the user says no, or does not answer, save nothing.
+5. Tell the user to copy the update into `voice.md` by hand. The connector cannot edit `voice.md`.
 
 ## Step 5: Close
 
@@ -78,4 +96,4 @@ Give the user 5 lines at most:
 2. 1 repeating pattern.
 3. 1 thing you are unsure about.
 4. The proposed voice update (or "none").
-5. The log date and path.
+5. The log date and its Drive link.
